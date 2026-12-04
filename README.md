@@ -17,9 +17,10 @@ Replication code and data for the paper **"Oil Shocks and the Tenge after the 20
 data/raw/        raw data files (all public sources, see below)
 src/             analysis code
   data_prep.py              loads raw files, builds the monthly panel
-  step1_structural_break.py oil -> tenge elasticity before and after the float (Table 1, Figures 1-2)
-  step2_passthrough.py      exchange-rate pass-through to the CPI (Table 3, Table A1, Figure 4)
-  step3_asymmetry.py        oil falls vs rises, large vs small moves (Table 2, Figure 3)
+  step1_structural_break.py oil -> tenge elasticity before and after the float (Table 1, Figures 3-4)
+  step2_passthrough.py      exchange-rate pass-through to the CPI (Table 3, Table A1, Figure 6)
+  step3_asymmetry.py        oil falls vs rises, large vs small moves (Table 2, Figure 5)
+  figures_background.py     descriptive figures for Section 2 (Figures 1-2)
 figures/         figures used in the paper
 ```
 
@@ -31,6 +32,8 @@ figures/         figures used in the paper
 | `usdkzt_daily.csv` | National Bank of Kazakhstan, official USD rate | `date`, `usdkzt` |
 | `usdrub_daily.csv` | Bank of Russia, official USD rate | `date`, `usdrub` |
 | `cpi_monthly.csv` | Bureau of National Statistics of Kazakhstan, CPI, % change to previous month, 2008-2025 | `year`, `month`, `cpi_mom_pct`, `source` |
+| `brent_imf_monthly.csv` | FRED, series `POILBREUSDM` (IMF global price of Brent, monthly average); robustness check | `observation_date`, `POILBREUSDM` |
+| `worldbank_annual.csv` | World Bank WDI: fuel exports (% of merchandise exports), current account (% of GDP); Section 2 figures | `year`, `fuel_exports_pct`, `current_account_pct_gdp` |
 | `policy_rate_decisions.csv` | NBK refinancing rate (2003-2013) and base rate decisions (from September 2015) | `date`, `rate_pct`, `type`, `source` |
 
 ## How to reproduce
@@ -42,6 +45,7 @@ pip install -r requirements.txt
 python src/step1_structural_break.py
 python src/step2_passthrough.py
 python src/step3_asymmetry.py
+python src/figures_background.py
 ```
 
 Tables are written to `results/` and figures to `figures/`. Each script prints its tables to the screen as well.

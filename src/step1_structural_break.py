@@ -88,6 +88,7 @@ class Spec:
     dummies: list[str] = field(default_factory=lambda: list(DEVALUATION_MONTHS))
     rub_control: bool = False
     end: str | None = None  # e.g. "2021-12" to stop before 2022
+    ar_lag: bool = False    # add last month's USD/KZT change (dummied months set to 0)
 
 
 def build_design(panel: pd.DataFrame, spec: Spec) -> tuple[pd.Series, pd.DataFrame]:
@@ -107,6 +108,11 @@ def build_design(panel: pd.DataFrame, spec: Spec) -> tuple[pd.Series, pd.DataFra
         X = X.join(rub)
         for k in range(spec.lags + 1):
             X[f"post_x_rub_L{k}"] = post * rub[f"rub_L{k}"]
+
+    if spec.ar_lag:
+        # a devaluation jump is absorbed by its own dummy; keep it out of next month's lag
+        dummied = idx.isin([pd.Period(m, "M") for m in spec.dummies])
+        X["kzt_L1"] = panel["dl_kzt"].where(~dummied, 0.0).shift(1)
 
     if spec.dummies:
         X = X.join(month_dummies(idx, spec.dummies))
@@ -352,10 +358,13 @@ def coefficient_table(res: FitResult) -> pd.DataFrame:
 
 
 def robustness(panels: dict[str, pd.DataFrame], lags: int, has_rub: bool) -> pd.DataFrame:
+    """Alternative specifications; every row reports summed oil elasticities and the break test."""
     specs = [
         Spec("baseline", lags),
         Spec("K = 0 (AIC/BIC choice)", 0),
         Spec("K = 0, + dummies Mar-May 2020", 0, dummies=DEVALUATION_MONTHS + COVID_MONTHS),
+        Spec("K = 0, + lagged USD/KZT change", 0, ar_lag=True),
+        Spec("K = 3, + lagged USD/KZT change", lags, ar_lag=True),
         Spec("K = 1", 1),
         Spec("K = 6", 6),
         Spec("no devaluation dummies", lags, dummies=[]),
@@ -366,6 +375,12 @@ def robustness(panels: dict[str, pd.DataFrame], lags: int, has_rub: bool) -> pd.
         Spec("sample ends 2021-12", lags, end="2021-12"),
         Spec("monthly averages", lags, agg="mean"),
     ]
+    if "imf" in panels:
+        specs += [
+            Spec("K = 0, IMF monthly Brent", 0, agg="imf"),
+            Spec("K = 0, IMF monthly Brent, dummies Mar-May 2020", 0, agg="imf",
+                 dummies=DEVALUATION_MONTHS + COVID_MONTHS),
+        ]
     if has_rub:
         specs.append(Spec("+ USD/RUB control", lags, rub_control=True))
 
@@ -400,6 +415,8 @@ def main() -> None:
     pd.set_option("display.max_columns", None)
 
     panels = {how: build_monthly_panel(how, raw_dir=args.raw_dir) for how in ("last", "mean")}
+    if (args.raw_dir / "brent_imf_monthly.csv").exists():
+        panels["imf"] = build_monthly_panel("imf", raw_dir=args.raw_dir)
     panel = panels[args.agg]
     has_rub = "dl_rub" in panel
 

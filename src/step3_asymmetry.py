@@ -164,6 +164,10 @@ def main() -> None:
     pd.set_option("display.max_columns", None)
 
     panels = {how: build_monthly_panel(how) for how in ("last", "mean")}
+    try:
+        panels["imf"] = build_monthly_panel("imf")
+    except FileNotFoundError:
+        pass
     has_rub = "dl_rub" in panels["last"]
 
     post = panels["last"].loc[POST_START:, "dl_brent"].dropna()
@@ -183,6 +187,13 @@ def main() -> None:
         SplitSpec("size c=7.5, K=0", kind="size", threshold=7.5),
         SplitSpec("size c=15, K=0", kind="size", threshold=15.0),
     ]
+    if "imf" in panels:
+        specs += [
+            SplitSpec("sign, K=0, IMF monthly Brent", agg="imf"),
+            SplitSpec("size c=10, K=0, IMF monthly Brent", kind="size", agg="imf"),
+            SplitSpec("size c=10, K=0, IMF monthly Brent, dummies Mar-May 2020", kind="size", agg="imf",
+                      dummies=COVID_MONTHS),
+        ]
     if has_rub:
         specs += [
             SplitSpec("sign, K=0, + USD/RUB", rub_control=True),

@@ -9,6 +9,8 @@ Expected files in data/raw/ (see README.md for where to download them):
                        columns: date, usdkzt
     usdrub_daily.csv   OPTIONAL, official CBR rate, roubles per US dollar
                        columns: date, usdrub
+    brent_imf_monthly.csv  OPTIONAL, FRED export of POILBREUSDM (IMF global
+                       price of Brent, monthly average); used by how="imf"
 
 Dates may be ISO (2015-08-20) or day-first (20.08.2015); decimals may use a
 comma (185,40). Missing values ("." in older FRED files, empty cells) are dropped.
@@ -107,6 +109,17 @@ def to_monthly(daily: pd.Series, how: str = "last") -> pd.Series:
     return monthly
 
 
+def load_imf_brent(raw_dir: Path = RAW_DIR) -> pd.Series | None:
+    """IMF monthly Brent price (FRED POILBREUSDM), indexed by month; None if absent."""
+    path = raw_dir / "brent_imf_monthly.csv"
+    if not path.exists():
+        return None
+    df = pd.read_csv(path)
+    series = pd.Series(df["POILBREUSDM"].astype(float).to_numpy(),
+                       index=pd.PeriodIndex(pd.to_datetime(df["observation_date"]), freq="M"), name="brent")
+    return series.sort_index()
+
+
 def build_monthly_panel(
     how: str = "last",
     raw_dir: Path = RAW_DIR,
@@ -114,13 +127,25 @@ def build_monthly_panel(
     end: str = SAMPLE_END,
     save: bool = True,
 ) -> pd.DataFrame:
-    """Monthly panel with log levels (ln_*) and monthly log changes in % (dl_*)."""
+    """
+    Monthly panel with log levels (ln_*) and monthly log changes in % (dl_*).
+
+    how="last": end-of-month values; how="mean": monthly averages;
+    how="imf": IMF monthly Brent with monthly-average exchange rates (robustness).
+    """
     columns = {}
     for name in SOURCES:
-        daily = load_daily(name, raw_dir)
-        if daily is None:
-            continue
-        monthly = to_monthly(daily, how).loc[pd.Period(start, "M"): pd.Period(end, "M")]
+        if how == "imf" and name == "brent":
+            imf = load_imf_brent(raw_dir)
+            if imf is None:
+                raise FileNotFoundError("how='imf' needs data/raw/brent_imf_monthly.csv")
+            monthly = imf.loc[pd.Period(start, "M"): pd.Period(end, "M")]
+        else:
+            daily = load_daily(name, raw_dir)
+            if daily is None:
+                continue
+            monthly = to_monthly(daily, "mean" if how == "imf" else how)
+            monthly = monthly.loc[pd.Period(start, "M"): pd.Period(end, "M")]
         columns[f"lvl_{name}"] = monthly
         columns[f"ln_{name}"] = np.log(monthly)
         columns[f"dl_{name}"] = 100 * np.log(monthly).diff()
