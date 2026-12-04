@@ -4,10 +4,10 @@ Replication code and data for the paper **"Oil Shocks and the Tenge after the 20
 
 ## Main results (monthly data, 2005-2025)
 
-- Since the August 2015 float, a 10% fall in Brent weakens the tenge by about 1% within the same month; under the managed regime the tenge barely moved.
-- The response is concentrated in months with large oil moves (above 10%) and is the same for oil falls and rises.
-- About 12-15% of a depreciation reaches consumer prices within a year under the float.
-- Much of the statistical precision comes from the 2015-16 float and the March 2020 oil collapse; the paper reports every result with and without them.
+- Under the managed regime the tenge barely moved with oil. Averaged over the float (Sep 2015-Dec 2025), a 10% fall in Brent coincides with a depreciation of about 1% in the same month.
+- That average comes almost entirely from two episodes: the first year of the float and the oil collapse of March-May 2020. Since 2021 there is no negative monthly relationship between oil and the tenge.
+- Outside those episodes the tenge still responds to large oil moves (above 10% a month), by about 0.5% per 10% move; there is no robust evidence that falls matter more than rises.
+- About 12% of a depreciation reaches consumer prices after a year under the float (peak 15% after three months); no pass-through is detectable under the managed regime.
 
 ![Cumulative pass-through to the CPI](figures/step2_passthrough_paths.png)
 
@@ -17,10 +17,11 @@ Replication code and data for the paper **"Oil Shocks and the Tenge after the 20
 data/raw/        raw data files (all public sources, see below)
 src/             analysis code
   data_prep.py              loads raw files, builds the monthly panel
-  step1_structural_break.py oil -> tenge elasticity before and after the float (Table 1, Figures 3-4)
-  step2_passthrough.py      exchange-rate pass-through to the CPI (Table 3, Table A1, Figure 6)
-  step3_asymmetry.py        oil falls vs rises, large vs small moves (Table 2, Figure 5)
+  step1_structural_break.py oil -> tenge elasticity before and after the float (Figures 3-4)
+  step2_passthrough.py      exchange-rate pass-through to the CPI (Figure 6)
+  step3_asymmetry.py        oil falls vs rises, large vs small moves (Figure 5)
   figures_background.py     descriptive figures for Section 2 (Figures 1-2)
+  paper_tables.py           prints every table and in-text estimate of the paper (Tables 1-4, A1)
 figures/         figures used in the paper
 ```
 
@@ -46,6 +47,7 @@ python src/step1_structural_break.py
 python src/step2_passthrough.py
 python src/step3_asymmetry.py
 python src/figures_background.py
+python src/paper_tables.py        # all tables of the paper, also saved to results/paper_tables.txt
 ```
 
 Tables are written to `results/` and figures to `figures/`. Each script prints its tables to the screen as well.

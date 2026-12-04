@@ -21,7 +21,7 @@ much larger after 2015 and to leftover autocorrelation.
 
 Run from the repository root:
     python src/step1_structural_break.py              # baseline + all checks
-    python src/step1_structural_break.py --lags 3 --agg last
+    python src/step1_structural_break.py --lags 3 --agg last   # K=3 variant
 """
 
 from __future__ import annotations
@@ -337,7 +337,7 @@ def plot_rolling(roll: pd.DataFrame, window: int, path: Path) -> None:
     ax.axvline(FLOAT_MONTH.to_timestamp(), color=INK, linewidth=1, linestyle="--")
     ax.annotate("Float, Aug 2015", xy=(FLOAT_MONTH.to_timestamp(), ax.get_ylim()[1]),
                 xytext=(4, -12), textcoords="offset points", fontsize=8, color=INK)
-    ax.set_title(f"Cumulative oil elasticity of USD/KZT, {window}-month rolling windows "
+    ax.set_title(f"Oil elasticity of USD/KZT, {window}-month rolling windows "
                  f"(95% Newey-West band)", fontsize=10, color=INK, loc="left")
     ax.set_xlabel("End of window", fontsize=9, color=INK)
     ax.set_ylabel("% change in USD/KZT per\n1% change in Brent", fontsize=9, color=INK)
@@ -361,17 +361,15 @@ def robustness(panels: dict[str, pd.DataFrame], lags: int, has_rub: bool) -> pd.
     """Alternative specifications; every row reports summed oil elasticities and the break test."""
     specs = [
         Spec("baseline", lags),
-        Spec("K = 0 (AIC/BIC choice)", 0),
-        Spec("K = 0, + dummies Mar-May 2020", 0, dummies=DEVALUATION_MONTHS + COVID_MONTHS),
-        Spec("K = 0, + lagged USD/KZT change", 0, ar_lag=True),
-        Spec("K = 3, + lagged USD/KZT change", lags, ar_lag=True),
+        Spec("+ lagged USD/KZT change", lags, ar_lag=True),
         Spec("K = 1", 1),
+        Spec("K = 3", 3),
+        Spec("K = 3, + lagged USD/KZT change", 3, ar_lag=True),
         Spec("K = 6", 6),
         Spec("no devaluation dummies", lags, dummies=[]),
         Spec("+ dummies Feb-Mar 2022", lags, dummies=DEVALUATION_MONTHS + SANCTIONS_MONTHS),
         Spec("+ dummies Mar 2020", lags, dummies=DEVALUATION_MONTHS + COVID_MONTHS[:1]),
         Spec("+ dummies Mar-May 2020", lags, dummies=DEVALUATION_MONTHS + COVID_MONTHS),
-        Spec("K = 0, + dummy Mar 2020", 0, dummies=DEVALUATION_MONTHS + COVID_MONTHS[:1]),
         Spec("sample ends 2021-12", lags, end="2021-12"),
         Spec("monthly averages", lags, agg="mean"),
     ]
@@ -402,7 +400,8 @@ def robustness(panels: dict[str, pd.DataFrame], lags: int, has_rub: bool) -> pd.
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--lags", type=int, default=3, help="oil lags K in the baseline (default 3)")
+    parser.add_argument("--lags", type=int, default=0,
+                        help="oil lags K in the baseline (default 0, the AIC/BIC choice)")
     parser.add_argument("--agg", choices=["last", "mean"], default="last", help="monthly aggregation")
     parser.add_argument("--raw-dir", type=Path, default=RAW_DIR, help="folder with the raw CSV files")
     parser.add_argument("--window", type=int, default=36, help="rolling window in months")
