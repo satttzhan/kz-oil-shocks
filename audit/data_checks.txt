@@ -1,0 +1,38 @@
+=== Raw daily series ===
+brent: 5715 obs, 2004-01-06 to 2026-12-01, duplicates=0, non-positive=0, max calendar gap=9 days (at 2005-03-17), weekend obs=0
+    obs per month 2004-12..2025-12: min=9 (at 2006-03), months with zero obs=0
+kzt: 8368 obs, 2004-01-01 to 2026-12-04, duplicates=0, non-positive=0, max calendar gap=3 days (at 2010-10-18), weekend obs=2390
+    obs per month 2004-12..2025-12: min=28 (at 2005-02), months with zero obs=0
+rub: 5678 obs, 2004-01-01 to 2026-12-05, duplicates=0, non-positive=0, max calendar gap=13 days (at 2026-01-13), weekend obs=1152
+    obs per month 2004-12..2025-12: min=15 (at 2005-01), months with zero obs=0
+
+=== Month-end alignment (date of the last observation used for each month) ===
+kzt month-end date minus Brent month-end date (days): distribution {0: 176, 1: 34, 2: 36, 3: 7}
+NBK publishes an official rate for every calendar day (weekend values repeat the previous business day). The NBK official rate dated d is set from KASE trading on the previous business day; the CBR rate dated d is likewise set on d-1. Month-end KZT and RUB values therefore lag Brent by roughly one trading day.
+
+=== Effect of a one-day timing shift (KZT taken as the official rate dated the first day of the next month) ===
+  as in paper              pre -0.017  post -0.105 (se 0.015)  change -0.089 (p=0.0000)
+  next-day official rate   pre -0.017  post -0.105 (se 0.016)  change -0.088 (p=0.0000)
+
+=== Monthly panel ===
+rows=253 (2004-12..2025-12); missing dl_* values: {'dl_brent': 1, 'dl_kzt': 1, 'dl_rub': 1} (first row has no change by construction)
+units: dl_* = 100*log change. Example Mar 2020: Brent -124.0, USD/KZT 16.2
+regime: POST_START=2015-09; months with post=1: 124 of 253
+  dummy month 2009-02: present=True, dl_kzt=+21.38, dl_brent=+0.54
+  dummy month 2014-02: present=True, dl_kzt=+16.84, dl_brent=+0.76
+  dummy month 2015-08: present=True, dl_kzt=+23.73, dl_brent=-10.52
+  dummy month 2020-03: present=True, dl_kzt=+16.18, dl_brent=-123.99
+  dummy month 2020-04: present=True, dl_kzt=-4.24, dl_brent=+19.85
+  dummy month 2020-05: present=True, dl_kzt=-4.25, dl_brent=+63.43
+largest |dl_kzt| months: {'2015-08': 23.7, '2009-02': 21.4, '2014-02': 16.8, '2020-03': 16.2, '2015-09': 12.9, '2015-12': 10.0, '2015-11': 9.6, '2022-06': 8.5}
+
+=== CPI ===
+rows=216, 2008-01..2025-12, duplicates=0, missing months=0
+units: published % change on previous month (one decimal) converted to 100*log(1+x/100); max rounding error from one-decimal publication = 0.05 pp per month
+Dec/Dec inflation chained from monthly data: {2008: 9.5, 2009: 6.4, 2010: 8.0, 2011: 7.4, 2012: 6.1, 2013: 4.9, 2014: 7.5, 2015: 13.5, 2016: 8.3, 2017: 7.2, 2018: 5.4, 2019: 5.4, 2020: 7.3, 2021: 8.5, 2022: 20.4, 2023: 10.1, 2024: 8.7, 2025: 12.5}
+
+=== Code issues found by inspection ===
+1. step1 rolling_elasticity() removes devaluation months by row deletion before forming 36-row windows: windows containing a deleted month span 37 calendar months, and the Newey-West covariance treats months either side of the gap as adjacent.
+2. step2 'Aug 2015 - Jul 2016 excluded' dummies the CPI months only; the exchange-rate changes of that period still enter CPI months up to Jul 2017 through lags 1-12.
+3. All p-values use the normal distribution (statsmodels use_t=False) with the HAC rule floor(4(T/100)^(2/9)); sub-samples of 12 months get 2 HAC lags.
+4. Table A1 note reports the long-run float SE as 0.060; recomputed 0.0595 (0.059 as in Table 4).
