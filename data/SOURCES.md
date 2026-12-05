@@ -14,6 +14,7 @@ them with `data/external/MANIFEST.json` (URLs, SHA-256, retrieval time 2026-12-0
 | `raw/cpi_monthly.csv` | CPI, % change on previous month | Bureau of National Statistics, Kazakhstan | 2008-01 – 2025-12 | monthly | public statistics, attribution |
 | `raw/policy_rate_decisions.csv` | Refinancing / base rate decisions | National Bank of Kazakhstan | 2004 – 2025 | event | public statistics, attribution |
 | `raw/worldbank_annual.csv` | WDI indicators | World Bank | 2005 – 2024 | annual | CC BY 4.0 |
+| `raw/worldbank_oil_rents.csv` | Oil rents, % of GDP (NY.GDP.PETR.RT.ZS), Kazakhstan | World Bank WDI API, retrieved 5 Dec 2026 | 2005 – 2021 | annual | CC BY 4.0 |
 | `raw/fred_DTWEXBGS_*` | Nominal broad U.S. dollar index (Jan 2006 = 100) | Federal Reserve Board H.10 via FRED | 2006-01 – 2025-12 | daily; monthly end-of-period and average | Federal Reserve data, public domain |
 | `raw/fred_DTWEXB_*` | Trade-weighted broad dollar index (discontinued 2020) | Federal Reserve Board H.10 via FRED | 1995 – 2019 (used to Jan 2006) | as above | public domain |
 | `raw/fred_DTWEXEMEGS_*` | Nominal emerging-market economies dollar index | Federal Reserve Board H.10 via FRED | 2006-01 – 2025-12 | as above | public domain |

@@ -1,0 +1,3 @@
+# Fixed figure font so that figures are identical on every machine (DejaVu Sans ships with matplotlib).
+font.family: sans-serif
+font.sans-serif: DejaVu Sans

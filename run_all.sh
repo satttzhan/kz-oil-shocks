@@ -8,8 +8,8 @@ python src/figures_background.py
 python src/step1_structural_break.py
 python src/step2_passthrough.py
 python src/step3_asymmetry.py
-python src/paper_tables.py > results/paper_tables.txt
 python audit/data_checks.py
 python audit/replicate_manuscript.py
 python src/step4_robustness.py > results/robustness/step4_log.txt
+python src/paper_tables.py > results/paper_tables.txt
 python -m pytest -q tests

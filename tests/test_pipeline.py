@@ -109,3 +109,10 @@ def test_sup_wald_critical_values_close_to_andrews_tables():
     from econ_utils import sup_wald_critical_values
     assert sup_wald_critical_values(1)["cv95"] == pytest.approx(8.68, abs=0.25)
     assert sup_wald_critical_values(2)["cv95"] == pytest.approx(11.70, abs=0.3)
+
+
+def test_oil_rents_average_in_section_2():
+    """Section 2.1: oil rents averaged 14.9% of GDP in 2005-2021 and fell by about half in 2014-15."""
+    r = pd.read_csv(ROOT / "data/raw/worldbank_oil_rents.csv").set_index("year")["oil_rents_pct_gdp"]
+    assert round(r.loc[2005:2021].mean(), 1) == 14.9
+    assert r.loc[2015] / r.loc[2014] - 1 == pytest.approx(-0.50, abs=0.01)

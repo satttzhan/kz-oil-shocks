@@ -3,6 +3,8 @@ Print every table and in-text estimate used in the paper, in the paper's order.
 
     python src/paper_tables.py            # prints to screen and writes results/paper_tables.txt
 
+Table A2 summarises results/robustness/*.csv, so run src/step4_robustness.py first (run_all.sh does).
+
 Stars: *** p < 0.01, ** p < 0.05, * p < 0.1. Standard errors (Newey-West) in parentheses.
 """
 
@@ -25,7 +27,11 @@ from step2_passthrough import FLOAT_EPISODE, YEAR_2022, PTSpec, cumulative, long
 from step2_passthrough import fit as fit_pt
 from step3_asymmetry import SplitSpec, fit_split, summarize
 
+from econ_utils import hac_ols
+
 FIRST_FLOAT_YEAR = [str(p) for p in pd.period_range("2015-09", "2016-08", freq="M")]
+# every CPI month in which the 2015-16 depreciation enters through lags 0-12
+FULL_EPISODE = [str(p) for p in pd.period_range("2015-08", "2017-07", freq="M")]
 
 
 def stars(p: float) -> str:
@@ -148,14 +154,87 @@ def table4(panels, cpi) -> None:
     specs = [PTSpec("Baseline"), PTSpec("End-of-month rate", agg="last"), PTSpec("+ Brent lags 0-3", oil_control=True),
              PTSpec("+ USD/RUB lags 0-3", rub_control=True), PTSpec("2022 removed", dummies=YEAR_2022),
              PTSpec("Aug 2015 assigned to managed", float_start="2015-09"),
-             PTSpec("Aug 2015 - Jul 2016 removed", dummies=FLOAT_EPISODE),
-             PTSpec("Lagged inflation (short-run sums)", inflation_lag=True)]
+             PTSpec("Aug 2015 - Jul 2016 CPI months removed", dummies=FLOAT_EPISODE),
+             PTSpec("Aug 2015 - Jul 2017 removed (all lags)", dummies=FULL_EPISODE)]
     for s in specs:
         r = fit_pt(panels, cpi, s)
         f3, f12, m12 = cumulative(r, "float", 3), cumulative(r, "float", 12), cumulative(r, "managed", 12)
         d12 = cumulative(r, "float", 12, minus="managed")
         print(f"  {s.label:36s} float3 {f3[0]:.3f}{stars(f3[2])}  float12 {f12[0]:.3f}{stars(f12[2])} "
               f"(p={f12[2]:.3f})  managed12 {m12[0]:.3f}{stars(m12[2])}  equal12 p={d12[2]:.3f}")
+    dyn = adl_dynamic(panels, cpi)
+    print(f"  {'Lagged inflation (dynamic cumulative)':36s} float3 {dyn['f3'][0]:.3f}{stars(dyn['f3'][2])}  "
+          f"float12 {dyn['f12'][0]:.3f}{stars(dyn['f12'][2])} (p={dyn['f12'][2]:.3f})  managed12 {dyn['m12'][0]:.3f}  "
+          f"equal12 p={dyn['d12'][2]:.3f}")
+    print(f"  (direct lag sums in the same model: float3 {dyn['s3'][0]:.3f}, float12 {dyn['s12'][0]:.3f})")
+    print()
+
+
+def adl_dynamic(panels, cpi) -> dict:
+    """Model 3 with lagged inflation: dynamic cumulative pass-through (feedback through rho), delta-method SEs."""
+    from scipy.stats import norm
+    from step4_robustness import m3_design, sums
+    y, X = m3_design(panels["mean"], cpi, L=12, inflation_lag=True)
+    f = hac_ols(y, X)
+    names, th0, V = list(f.params.index), f.params.to_numpy(), f.cov.to_numpy()
+
+    def dyn(th, prefix, h):
+        rho, irf, cum = th[names.index("cpi_L1")], 0.0, 0.0
+        for k in range(h + 1):
+            irf = th[names.index(f"{prefix}_L{k}")] + rho * irf
+            cum += irf
+        return cum
+
+    def delta(fun):
+        g = np.array([(fun(th0 + e) - fun(th0 - e)) / 2e-6 for e in np.eye(len(th0)) * 1e-6])
+        v, se = fun(th0), float(np.sqrt(g @ V @ g))
+        return v, se, float(2 * norm.sf(abs(v / se)))
+
+    return {"f3": delta(lambda t: dyn(t, "float", 3)), "f12": delta(lambda t: dyn(t, "float", 12)),
+            "m12": delta(lambda t: dyn(t, "managed", 12)),
+            "d12": delta(lambda t: dyn(t, "float", 12) - dyn(t, "managed", 12)),
+            "s3": f.lincom(sums("float", 3)), "s12": f.lincom(sums("float", 12))}
+
+
+def table_a2() -> None:
+    """Table A2 from the robustness output of src/step4_robustness.py (run it first)."""
+    R = RESULTS_DIR / "robustness"
+    if not (R / "p5_model2_grid.csv").exists():
+        print("TABLE A2. run `python src/step4_robustness.py` first\n")
+        return
+    g2 = pd.read_csv(R / "p2_model1_global_controls.csv")
+    base = g2[(g2["control lags"] == "0") & g2["controls"].isin(
+        ["none", "USD", "VIX", "USD+VIX", "RUB", "USD+RUB", "VIX+RUB", "USD+VIX+RUB"])]
+    imf = g2[g2["controls"] == "USD+VIX [IMF Brent]"].iloc[0]
+    hac = pd.read_csv(R / "p3_hac_bandwidth.csv")
+    hc = hac[(hac["estimate"] == "M1 K=0 post, Mar-May 2020 dummies") & hac["inference"].str.startswith("normal")]
+    hc = hc.set_index(hc["HAC lags"].astype(str))
+    st = pd.read_csv(R / "p4_stability_tests.csv")
+    fy = st[st["dummies"] == "first year + Mar-May 2020 dummies"]
+    chow = fy[(fy["controls"] == "none") & fy["test"].str.startswith("Chow")].iloc[0]
+    sw = fy[(fy["controls"] == "USD+VIX+RUB") & fy["test"].str.contains("slope \\(intercept")].iloc[0]
+    grid = pd.read_csv(R / "p5_model2_grid.csv")
+    g = grid[(grid["split"] == "size") & (grid["exclusion"] == "first year + Mar-May 2020")]
+    gi = {c: g[g["controls"] == c].set_index("threshold") for c in ("none", "RUB", "USD+VIX+RUB")}
+    m3 = pd.read_csv(R / "p3_lagged_influence_model3.csv")
+    full = m3[m3["case"].str.contains("Jul 2017")].iloc[0]
+    thr = [5.0, 7.5, 12.5, 15.0, 20.0]
+    print("TABLE A2. Selected additional sensitivity results")
+    print(f"  Month-end Brent, common sample, dollar/VIX/rouble variants  {base['post'].min():.3f} to {base['post'].max():.3f}"
+          f"  slope change max p={base['change_p'].max():.4f}")
+    print(f"  IMF monthly Brent and average FX, dollar and VIX controls    {imf['post']:.3f}  p={imf['post_p']:.3f}")
+    print(f"  Mar-May 2020 dummies, post-float; HAC lags 3 / 6             {hc.loc['3', 'coef']:.3f}  p={hc.loc['3', 'p']:.3f} / {hc.loc['6', 'p']:.3f}")
+    print(f"  Jan 2021 break, episode dummies                              p={chow['p_sim']:.3f}")
+    print(f"  Unknown-date break, episode dummies, dollar/VIX/rouble       p={sw['p_sim']:.3f}")
+    for c, lab in (("USD+VIX+RUB", "dollar, VIX and rouble controls"), ("RUB", "rouble control only")):
+        r = gi[c].loc[10.0]
+        print(f"  Large moves (10%), both episodes, {lab:34s}{r['B (fall/large)']:.3f}  p={r['B_p']:.3f}")
+    for c, lab in (("none", "no controls"), ("USD+VIX+RUB", "dollar/VIX/rouble")):
+        est = " / ".join(f"{gi[c].loc[t, 'B (fall/large)']:.3f}" for t in thr)
+        ps = " / ".join(f"{gi[c].loc[t, 'B_p']:.3f}" for t in thr)
+        print(f"  Large moves, both episodes, thresholds 5/7.5/12.5/15/20%, {lab}: {est}  p={ps}")
+    print(f"  CPI pass-through, Aug 2015 - Jul 2017 dummies, all lags      {full['float_3m']:.3f} (3m); {full['float_12m']:.3f} (12m)"
+          f"  p={full['float_3m_p']:.3f}; {full['float_12m_p']:.3f}")
     print()
 
 
@@ -169,6 +248,7 @@ def main() -> None:
         table2(panels)
         table3(panels)
         table4(panels, cpi)
+        table_a2()
     text = buf.getvalue()
     print(text)
     RESULTS_DIR.mkdir(exist_ok=True)

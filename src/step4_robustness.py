@@ -528,7 +528,7 @@ def phase4(P):
 def phase5(P, cpi):
     rows = []
     excl = {"none": [], "Mar-May 2020": MAR_MAY_2020, "first year": FIRST_YEAR, "first year + Mar-May 2020": FIRST_YEAR + MAR_MAY_2020}
-    for cname in ("none", "USD+VIX", "USD+VIX+RUB"):
+    for cname in ("none", "RUB", "USD+VIX", "USD+VIX+RUB"):
         for ename, d in excl.items():
             for kind, thresholds in (("sign", [None]), ("size", [5.0, 7.5, 10.0, 12.5, 15.0, 20.0])):
                 for th in thresholds:
