@@ -10,3 +10,6 @@ __pycache__/
 .DS_Store
 # manuscript text is not distributed
 audit/manuscript_snapshot*.txt
+# outputs of audit/verify_final.py (need the manuscript, which is not distributed)
+audit/final_check.csv
+audit/final_text_claims.csv

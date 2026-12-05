@@ -57,8 +57,9 @@ was added (0.144, 0.206, 0.006, p = 0.24).
    * A moving-block bootstrap interval with 6-month blocks just includes zero (R§3.1).
 
 4. **"the tenge still reacts to large oil moves"** (lines 22, 461; §5.3).
-   * Outside the two episodes, the 10% threshold result (−0.051, p = 0.015) does not survive the rouble
-     control (p = 0.17). It vanishes at thresholds of 5–7.5%. It is robust only for moves of 12.5% and
+   * Outside the two episodes, the 10% threshold result (−0.051, p = 0.015) loses significance at 5% with the
+     rouble control (p = 0.057) and with dollar + VIX + rouble controls (p = 0.17). *(Corrected 5 Dec 2026: an
+     earlier version attributed p = 0.17 to the rouble control alone.)* It vanishes at thresholds of 5–7.5%. It is robust only for moves of 12.5% and
      above, which means 9–14 months (R§5.1).
    * **Proposed:** "Outside those episodes, a response is detectable only in the few months with very
      large oil moves (above about 12%), and this rests on a small number of observations."

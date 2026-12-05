@@ -266,8 +266,9 @@ The tests are run on the float-only regression with K = 0. Two kinds are reporte
 | first year + Mar–May 2020 | USD + VIX | 6.4 (2022-08, 0.14) | +0.057 (0.15) |
 | first year + Mar–May 2020 | USD + VIX + RUB | 3.1 (2022-12, 0.55) | +0.039 (0.23) |
 
-* **With both episodes in the sample**, instability is decisive. The estimated break date, however,
-  depends on the specification (2017, 2021 or 2022).
+* **With both episodes in the sample**, instability is decisive; the slope-break date is 2021-03 or 2022-08
+  depending on the controls. With only spring 2020 dummied, the estimated date moves to 2017. *(Corrected
+  5 Dec 2026.)*
 * **Once both episodes are dummied**, there is no robust evidence of a break in the oil slope, either at
   January 2021 or at an unknown date.
 * **The remaining picture** is a weak link throughout the calm months, not a link that switched off in
@@ -303,7 +304,8 @@ The grid covers 3 control sets × 4 exclusion sets × (sign split + six size thr
 | 20% | 3 | −0.055 (p 0.005) | −0.027 (p 0.17) |
 
 * A response to **very** large moves (≥ 12.5%) is fairly robust, but it rests on 9–14 months.
-* At the paper's 10% threshold the result does not survive the rouble control.
+* At the paper's 10% threshold the result is not significant at 5% with the rouble alone (−0.039, p = 0.057) or
+  with dollar + VIX + rouble (−0.040, p = 0.17).
 * At 5–7.5% there is nothing.
 * The large-minus-small difference is significant only at 12.5% (p ≈ 0.004–0.006).
 
