@@ -21,6 +21,28 @@ this commit).
 All required fixes are textual or repository-level. None changes an estimate or a conclusion. Once M1 and m1–m4
 are fixed, the paper is ready for supervisor review.
 
+## Status after fixes (5 December 2026, later the same day)
+
+Repository (`main` = `robustness-audit` = eda4a4c):
+* **M1 fixed.** `main` now holds the audited code. `paper_tables.py` prints the final Table A1 (full-removal and
+  dynamic-cumulative rows) and Table A2. `run_all.sh` runs `step4_robustness.py` before `paper_tables.py`.
+* **m10 fixed.** `matplotlibrc` pins the font, `figure.dpi` and `text.hinting`. A fresh clone run in a clean
+  environment now redraws every figure pixel-identical to the committed PNGs (byte differences are PNG metadata only).
+* **m7 data.** `data/raw/worldbank_oil_rents.csv` (WDI NY.GDP.PETR.RT.ZS) added. A test checks the 14.9% average
+  and the 2014–15 fall.
+* **Tests.** 13 tests pass. A clean-environment run of `run_all.sh` completes with exit code 0.
+
+Manuscript: `Oil_Shocks_and_the_Tenge_final_edited (tracked).docx`.
+* **Changes laid as tracked changes** (author "Claude (audit)"): M1 (Data and Code Availability), m1, m2, m3,
+  m4 (with three new Table A2 rows), m5, m6, m7, m8 and m11, plus o3 (press-release date) and o5 (test name).
+* **Checks on the file.** Rejecting all changes restores the original text exactly. `audit/verify_final.py`
+  on the tracked file still matches 240/240 table cells.
+
+Still open:
+* m9: optional replacement of Figure 4.
+* m12: page references for the NBK and IMF figures.
+* o1, o2, o4, o6 and o7: optional.
+
 ---
 
 ## 1. Verification results
