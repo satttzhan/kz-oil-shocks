@@ -57,8 +57,16 @@ and it is insignificant with any dollar or rouble control.
 | DXY + VIX | −0.060 | 0.06 |
 | USD + VIX | −0.044 | 0.14 |
 
-The averaging result in the paper (Table 2, IMF column) is therefore the more fragile one once the
-dollar is controlled for.
+With the IMF monthly-average Brent series used in the paper (Table 2, IMF column):
+
+| Controls (IMF Brent, monthly-average FX) | Post-float elasticity (SE) | p |
+|---|---|---|
+| none | −0.102 (0.050) | 0.04 |
+| USD | −0.069 (0.042) | 0.10 |
+| USD + VIX | −0.062 (0.044) | 0.17 |
+| USD + VIX + RUB | −0.046 (0.022) | 0.04 |
+
+The averaged-data result is therefore the more fragile one once the dollar is controlled for.
 
 ### 2.2 Float-only windows (`p2_float_global_controls.csv`)
 
@@ -327,6 +335,8 @@ persistence is not modelled. Newey–West SEs remain valid, but the lag sums are
 * The dynamic cumulative response, which includes that feedback, is 0.165 at 3 months and 0.132 at
   12 months (L = 12).
 * The ADL therefore **supports** the baseline ≈ 0.12–0.13 rather than halving it.
+* In the ADL, the float-minus-managed difference in dynamic cumulative pass-through is not significant at
+  12 months (0.097, p = 0.24); at 3 months p = 0.05.
 * Adding Brent and the broad dollar (lags 0–3) gives 0.174 at 3 months and 0.133 at 12 months.
 
 **Robust:**

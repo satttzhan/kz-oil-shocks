@@ -205,6 +205,12 @@ def phase2(P):
                         "USD+VIX (monthly avg panel)": ["dl_usd", "dl_vix"], "none (monthly avg panel)": []}
     if "dl_dxy" not in P["mean"]:  # ICE DXY is optional (not redistributable); see data/SOURCES.md
         alt = {k: v for k, v in alt.items() if "dl_dxy" not in v}
+    for name, ctrls in {**{f"{k} [IMF Brent]": v for k, v in {"none": [], "USD": ["dl_usd"], "USD+VIX": ["dl_usd", "dl_vix"],
+                                                             "USD+VIX+RUB": ["dl_usd", "dl_vix", "dl_rub"]}.items()}}.items():
+        y, X = m1_design(P["imf"], 0, ctrls, start="2005-02")
+        f = hac_ols(y, X)
+        rows.append({"model": "Model 1, K=0", "controls": name, "control lags": "0", **m1_effects(f, 0),
+                     "sample": f"{y.index.min()}..{y.index.max()}"})
     for name, ctrls in alt.items():
         y, X = m1_design(P["mean"], 0, ctrls, start="2005-02")
         f = hac_ols(y, X)
@@ -582,9 +588,10 @@ def phase5(P, cpi):
         for h in (0, 1, 3, 6, 12, 24):
             df_ = delta(lambda t: dyn(t, "float", h))
             dm_ = delta(lambda t: dyn(t, "managed", h))
+            dd_ = delta(lambda t: dyn(t, "float", h) - dyn(t, "managed", h))
             ds_ = f.lincom(sums("float", min(h, L)))
             rows.append({"model": f"ADL, L={L}", "measure": "dynamic cumulative (incl. lagged inflation)", "h": h, "float": df_[0], "float_se": df_[1], "float_p": df_[2],
-                         "managed": dm_[0], "managed_se": dm_[1], "diff_p": np.nan, "n": f.nobs, "LB12_p": lb, "rho": f.params["cpi_L1"]})
+                         "managed": dm_[0], "managed_se": dm_[1], "diff_p": dd_[2], "n": f.nobs, "LB12_p": lb, "rho": f.params["cpi_L1"]})
             rows.append({"model": f"ADL, L={L}", "measure": "direct lag sum only", "h": h, "float": ds_[0], "float_se": ds_[1], "float_p": ds_[2],
                          "managed": np.nan, "managed_se": np.nan, "diff_p": np.nan, "n": f.nobs, "LB12_p": lb, "rho": f.params["cpi_L1"]})
         lf, lm = delta(lambda t: lr(t, "float")), delta(lambda t: lr(t, "managed"))

@@ -1,6 +1,9 @@
 # Manuscript revision report
 
-Applies to manuscript revision 51.
+Applies to manuscript revision 51. **Status (5 Dec 2026):** every item below except (f) has been laid in the
+manuscript (revision 155) as a separate suggestion for the author to accept or reject. Table A1's ADL row now
+shows dynamic cumulative pass-through (0.165***, 0.132**, managed 0.035, p = 0.24), and a full-removal row
+was added (0.144, 0.206, 0.006, p = 0.24).
 * Line numbers refer to `audit/manuscript_snapshot_rev51.txt`.
 * The manuscript itself has **not** been edited.
 * Every proposal below points to a reproducible result in `ROBUSTNESS_REPORT.md` (R§) or
@@ -83,7 +86,7 @@ Applies to manuscript revision 51.
      removal gives 0.144 at 3 months and 0.206 at 12 months, both insignificant (R§3.4).
 
 8. **Averaged data.** In Table 2's discussion, note that with monthly-average data the post-float
-   elasticity becomes insignificant once the dollar and VIX are controlled for (−0.044, p = 0.14)
+   elasticity becomes insignificant once the dollar and VIX are controlled for (IMF Brent: −0.062, p = 0.17)
    (R§2.1). The end-of-month result is the robust one.
 
 9. **Global controls** (new short paragraph in §5.1 or a robustness subsection). Suggested text:
