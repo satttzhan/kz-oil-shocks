@@ -1,0 +1,28 @@
+test,dummies,controls,stat,break_date,p_sim,cv95,n,slope_change,slope_change_se
+"sup-Wald, unknown break in oil slope (intercept break allowed)",no episode dummies,none,20.423238319351718,2022-08,0.00015,8.737009700132988,124,,
+"sup-Wald, unknown break in intercept and oil slope (q=2)",no episode dummies,none,24.907806435965057,2022-08,0.0003,11.703653050582735,124,,
+"Chow-type, known break Jan 2021, oil slope only",no episode dummies,none,11.988550846573418,2021-01,0.0005352839910475984,3.84,124,0.14243877894480966,0.04113816324760004
+"sup-Wald, unknown break in oil slope (intercept break allowed)",no episode dummies,USD+VIX,13.727509771878996,2022-08,0.0053,8.737009700132988,124,,
+"sup-Wald, unknown break in intercept and oil slope (q=2)",no episode dummies,USD+VIX,16.48466416936425,2022-08,0.0068,11.703653050582735,124,,
+"Chow-type, known break Jan 2021, oil slope only",no episode dummies,USD+VIX,8.836664236341617,2021-01,0.0029523828450893227,3.84,124,0.11559666056077732,0.03888670193604808
+"sup-Wald, unknown break in oil slope (intercept break allowed)",no episode dummies,USD+VIX+RUB,12.095023920385776,2021-03,0.0111,8.737009700132988,124,,
+"sup-Wald, unknown break in intercept and oil slope (q=2)",no episode dummies,USD+VIX+RUB,12.726418924242145,2022-07,0.0318,11.703653050582735,124,,
+"Chow-type, known break Jan 2021, oil slope only",no episode dummies,USD+VIX+RUB,10.684831990971245,2021-01,0.0010801754428627318,3.84,124,0.09983635435379253,0.03054251986360482
+"sup-Wald, unknown break in oil slope (intercept break allowed)",Mar-May 2020 dummies,none,11.89449949600874,2017-04,0.01235,8.737009700132988,124,,
+"sup-Wald, unknown break in intercept and oil slope (q=2)",Mar-May 2020 dummies,none,16.42455216188751,2017-04,0.00715,11.703653050582735,124,,
+"Chow-type, known break Jan 2021, oil slope only",Mar-May 2020 dummies,none,5.729458024177902,2021-01,0.01668263050112049,3.84,124,0.1622442515968959,0.06778171412265416
+"sup-Wald, unknown break in oil slope (intercept break allowed)",Mar-May 2020 dummies,USD+VIX,13.79171084434978,2017-07,0.00515,8.737009700132988,124,,
+"sup-Wald, unknown break in intercept and oil slope (q=2)",Mar-May 2020 dummies,USD+VIX,20.276754102181297,2017-04,0.00145,11.703653050582735,124,,
+"Chow-type, known break Jan 2021, oil slope only",Mar-May 2020 dummies,USD+VIX,5.550121962709421,2021-01,0.018479399281384673,3.84,124,0.14252689201445204,0.060498631588256344
+"sup-Wald, unknown break in oil slope (intercept break allowed)",Mar-May 2020 dummies,USD+VIX+RUB,13.948942570192926,2017-07,0.00485,8.737009700132988,124,,
+"sup-Wald, unknown break in intercept and oil slope (q=2)",Mar-May 2020 dummies,USD+VIX+RUB,20.82228634204207,2017-04,0.0011,11.703653050582735,124,,
+"Chow-type, known break Jan 2021, oil slope only",Mar-May 2020 dummies,USD+VIX+RUB,5.129336149913363,2021-01,0.023524723536514823,3.84,124,0.12152759122333327,0.053659214294210514
+"sup-Wald, unknown break in oil slope (intercept break allowed)",first year + Mar-May 2020 dummies,none,8.925246571197878,2022-08,0.04595,8.737009700132988,124,,
+"sup-Wald, unknown break in intercept and oil slope (q=2)",first year + Mar-May 2020 dummies,none,12.388428026952388,2017-06,0.03775,11.703653050582735,124,,
+"Chow-type, known break Jan 2021, oil slope only",first year + Mar-May 2020 dummies,none,2.8232092806256865,2021-01,0.09291046627011001,3.84,124,0.06952386953453382,0.04137732393875336
+"sup-Wald, unknown break in oil slope (intercept break allowed)",first year + Mar-May 2020 dummies,USD+VIX,6.420236113072949,2022-08,0.14095,8.737009700132988,124,,
+"sup-Wald, unknown break in intercept and oil slope (q=2)",first year + Mar-May 2020 dummies,USD+VIX,28.524440648453854,2017-07,0.0001,11.703653050582735,124,,
+"Chow-type, known break Jan 2021, oil slope only",first year + Mar-May 2020 dummies,USD+VIX,2.0650540301469205,2021-01,0.15070958714376478,3.84,124,0.05670391263789971,0.03945911288297719
+"sup-Wald, unknown break in oil slope (intercept break allowed)",first year + Mar-May 2020 dummies,USD+VIX+RUB,3.0962720203068637,2022-12,0.54975,8.737009700132988,124,,
+"sup-Wald, unknown break in intercept and oil slope (q=2)",first year + Mar-May 2020 dummies,USD+VIX+RUB,14.073022093395798,2017-06,0.01845,11.703653050582735,124,,
+"Chow-type, known break Jan 2021, oil slope only",first year + Mar-May 2020 dummies,USD+VIX+RUB,1.4430166515218525,2021-01,0.22965180383207567,3.84,124,0.03865928436198093,0.03218237855522604

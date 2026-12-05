@@ -52,6 +52,25 @@ python src/paper_tables.py        # all tables of the paper, also saved to resul
 
 Tables are written to `results/` and figures to `figures/`. Each script prints its tables to the screen as well.
 
+## Robustness audit (branch `robustness-audit`)
+
+The branch adds an audit of the baseline results without changing them:
+
+* `REPLICATION_AUDIT.md`: every number in the manuscript recomputed; data and code checks.
+* `ROBUSTNESS_REPORT.md`: global dollar, VIX and rouble controls; HAC bandwidths; bootstrap; influence;
+  rolling windows; sup-Wald and Chow tests; asymmetry grid; distributed-lag vs ADL pass-through.
+* `REFERENCES_AUDIT.md`: DOIs, and whether each reference supports its sentence.
+* `MANUSCRIPT_REVISION_REPORT.md`: which claims to retain, weaken or correct.
+* Code: `src/econ_utils.py` (calendar-time HAC, block bootstrap, sup-Wald critical values),
+  `src/global_data.py` and `src/step4_robustness.py`. Tests are in `tests/`.
+* Data provenance and licences: `data/SOURCES.md`. Checksums: `data/CHECKSUMS.sha256`.
+
+```bash
+pip install -r requirements.lock
+python src/global_data.py --fetch   # VIX (not redistributed)
+./run_all.sh                         # everything, then pytest
+```
+
 ## Methods in brief
 
 All variables enter as monthly log changes in percent. Model 1 regresses the change in USD/KZT on the change in Brent, with every coefficient allowed to differ after September 2015 and single-month dummies for the devaluations of February 2009, February 2014 and August 2015. Model 2 splits oil changes by sign (Mork, 1989) and by size. Model 3 regresses monthly CPI inflation on current and 12 lagged exchange-rate changes, split by regime, with month-of-year dummies. Standard errors are Newey-West (HAC). Every model is re-estimated with alternative lags, aggregation, controls for the rouble and oil, and with the largest episodes removed.

@@ -1,0 +1,61 @@
+{
+ "retrieved_utc": "2026-12-04T20:04:20.705Z",
+ "files": {
+  "fred_VIXCLS_monthly_eop.csv": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2004-01-01&coed=2025-12-31&fq=Monthly&fam=eop",
+   "sha256": "b8b13b54065f858eb4b438679ab3c1281e39d18d65a605082737ecffe461c8a7"
+  },
+  "fred_VIXCLS_monthly_avg.csv": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2004-01-01&coed=2025-12-31&fq=Monthly&fam=avg",
+   "sha256": "e5f57fd214838563e82813ba49aefb7eb684bd81a507c51e0e6f1fa70c59cb8f"
+  },
+  "fred_VIXCLS_daily.csv": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2004-01-01&coed=2025-12-31",
+   "sha256": "d14445d93a5696f85960ac39a29473da787d18a7ad0fb8b8104ef568cc588d96"
+  },
+  "fred_DTWEXBGS_monthly_eop.csv": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS&cosd=2004-01-01&coed=2025-12-31&fq=Monthly&fam=eop",
+   "sha256": "930daba9f7ef2be83db7cc77782ebe7a3deec19cb6a4b5eff6387aabf273d592"
+  },
+  "fred_DTWEXBGS_monthly_avg.csv": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS&cosd=2004-01-01&coed=2025-12-31&fq=Monthly&fam=avg",
+   "sha256": "1edc0529cc05ee0bfc45f7561008803f70182e72ba5eded27309ccd5d52e5d56"
+  },
+  "fred_DTWEXBGS_daily.csv": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS&cosd=2004-01-01&coed=2025-12-31",
+   "sha256": "1569a280c509d0e2e702c0c5fb410415e2c137748a689f430a0116dcb24bc5ed"
+  },
+  "fred_DTWEXB_monthly_eop.csv": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXB&cosd=2004-01-01&coed=2025-12-31&fq=Monthly&fam=eop",
+   "sha256": "00de8ead2ce971cf56be371a0618cee4bee39ac9c71438bed9480586ed83d96b"
+  },
+  "fred_DTWEXB_monthly_avg.csv": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXB&cosd=2004-01-01&coed=2025-12-31&fq=Monthly&fam=avg",
+   "sha256": "0e7460fef947dcacf6ed1df378eb05e0e9a2393f5910428e6544b02b3a7504fc"
+  },
+  "fred_DTWEXB_daily.csv": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXB&cosd=2004-01-01&coed=2025-12-31",
+   "sha256": "62da32cd5a7e332e52c727da80b3c6c79d781e9d168556524395cf7b7b6b73c7"
+  },
+  "fred_DTWEXEMEGS_monthly_eop.csv": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXEMEGS&cosd=2004-01-01&coed=2025-12-31&fq=Monthly&fam=eop",
+   "sha256": "c1609e46dd13c623e39d532979db72c6578a937aed0433a8deaa26017e71f630"
+  },
+  "fred_DTWEXEMEGS_monthly_avg.csv": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXEMEGS&cosd=2004-01-01&coed=2025-12-31&fq=Monthly&fam=avg",
+   "sha256": "56de8df1e5ca3445ff0427b360e7d85be8e3e26742ed8dbd0df89eae0a9df554"
+  },
+  "fred_DTWEXEMEGS_daily.csv": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXEMEGS&cosd=2004-01-01&coed=2025-12-31",
+   "sha256": "6efcec78d4d0b68e2567729985614ce3f97251bd871f9c3df018ffd5ccd50739"
+  },
+  "yahoo_DXY_daily.csv": {
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?period1=1072915200&period2=1767225600&interval=1d",
+   "sha256": "447a74c965541dd39bfaf2c318dce20ca9ce3fd65b4e17675e140bc537bbcea2",
+   "retrieved_utc": "2026-12-04T20:05:02.601Z",
+   "symbol": "DX-Y.NYB",
+   "exchange": "NYB",
+   "tz": "America/New_York"
+  }
+ }
+}
