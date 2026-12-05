@@ -1,7 +1,7 @@
 # Replication audit (Phase 1)
 
 Working paper: *Oil Shocks and the Tenge after the 2015 Float: Exchange-Rate Sensitivity and Pass-Through in Kazakhstan*
-(manuscript snapshot `audit/manuscript_snapshot_rev51.txt`, revision 51).
+(manuscript revision 51; the manuscript text is not distributed in this repository).
 Branch `robustness-audit`, created from `main` at commit `1ec9fef`. Nothing on `main` was modified.
 
 ## How to reproduce

@@ -1,6 +1,6 @@
 """
 Phase 1 replication audit: recompute every number reported in the manuscript
-(snapshot audit/manuscript_snapshot_rev51.txt) and compare it with the text.
+(revision 51; the manuscript text itself is not distributed with the code) and compare it with the text.
 
     python audit/replicate_manuscript.py
 

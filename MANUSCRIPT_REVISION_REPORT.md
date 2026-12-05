@@ -4,7 +4,7 @@ Applies to manuscript revision 51. **Status (5 Dec 2026):** every item below exc
 manuscript (revision 155) as a separate suggestion for the author to accept or reject. Table A1's ADL row now
 shows dynamic cumulative pass-through (0.165***, 0.132**, managed 0.035, p = 0.24), and a full-removal row
 was added (0.144, 0.206, 0.006, p = 0.24).
-* Line numbers refer to `audit/manuscript_snapshot_rev51.txt`.
+* Line numbers refer to a local plain-text snapshot of revision 51, which is not distributed.
 * The manuscript itself has **not** been edited.
 * Every proposal below points to a reproducible result in `ROBUSTNESS_REPORT.md` (R§) or
   `REFERENCES_AUDIT.md` (Ref§).

@@ -8,3 +8,5 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
+# manuscript text is not distributed
+audit/manuscript_snapshot*.txt
